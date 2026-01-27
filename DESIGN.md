@@ -26,20 +26,18 @@ You are a **Shardkeeper** - someone who collects and protects data shards in a n
 
 ## Character Stats
 
-All stats start at **5** and affect different aspects of gameplay:
-
 | Stat | Effect |
 |------|--------|
-| **BODY** | Melee damage bonus (+0.5 per point), HP pool |
-| **REFLEX** | Hit chance (+2% per point), dodge chance (+2% per point), flee chance (+3% per point) |
-| **TECH** | Cyberware slots, hacking effectiveness (future) |
-| **COOL** | Critical hit chance (+2% per point), crit damage multiplier (+5% per point) |
-| **NEURAL** | Cyberkinesis power, energy pool (future) |
-| **BIOSCULPT** | Healing efficiency (+10% per point), cyberware tolerance |
+| **BODY** | Melee damage, HP pool |
+| **REFLEX** | Hit chance, dodge chance, flee success |
+| **TECH** | Cyberware slots, hacking |
+| **COOL** | Critical hits, NPC interactions |
+| **NEURAL** | Cyberkinesis power, energy pool |
+| **BIOSCULPT** | Healing efficiency, cyberware tolerance |
 
 **Resources:**
-- **Health** (100 base) - reach 0 and you're dead
-- **Energy** (50 base) - used for skills and cyberkinesi
+- **Health** - reach 0 and you're dead
+- **Energy** - used for skills and cyberkinesis
 - **Credits** - currency for shops
 - **Experience** - gain levels, improve stats
 
@@ -51,53 +49,37 @@ Combat is **turn-based**. When you encounter hostiles, combat begins.
 
 ### Player Actions
 
-| Action | Description |
-|--------|-------------|
-| **Attack** | Strike the targeted enemy |
-| **Flee** | Attempt to escape (chance based on REFLEX vs enemy stars) |
-| **Inventory** | Use items mid-combat |
-| **Stats** | View your current stats |
-| *Skills* | (Disabled - future expansion) |
-| *Cyberkinesis* | (Disabled - future expansion) |
+- **Attack** - Strike the targeted enemy
+- **Flee** - Attempt to escape (harder against stronger enemies)
+- **Inventory** - Use items mid-combat
+- **Stats** - View your current stats
+- *Skills* - (Future)
+- *Cyberkinesis* - (Future)
 
 ### Combat Flow
 
 1. Player selects an action
-2. Player action resolves (attack, use item, or flee attempt)
+2. Player action resolves
 3. Each living enemy takes their turn
 4. Repeat until victory, death, or escape
 
-### Damage Formulas
-
-**Player Attack:**
-- Base damage = weapon damage + (BODY * 0.5)
-- Hit chance = 70 + (REFLEX * 2) - enemy evasion (capped 5-95%)
-- Crit chance = 5 + (COOL * 2) (capped 5-30%)
-- Crit multiplier = 1.5 + (COOL * 0.05)
-
-**Enemy Attack:**
-- Damage = random in enemy's damage range
-- Player dodge = 5 + (REFLEX * 2) - (enemy accuracy / 2) (capped 5-50%)
-- Berserker enemies deal +50% damage when below 50% HP
-
-**Flee Chance:**
-- Base 30 + (REFLEX * 3) - (avg enemy stars * 10) (capped 10-80%)
-
 ### Enemies
 
-| Enemy | Stars | HP | Damage | Behavior |
-|-------|-------|-----|--------|----------|
-| Rogue Drone | ★ | 30 | 4-8 | Aggressive |
-| Gang Member | ★★ | 50 | 6-12 | Berserker |
-| Security Bot | ★★★ | 75 | 8-16 | Tactical |
-| Corrupted AI | ★★★★ | 120 | 12-22 | Tactical |
-| Shard Guardian | ★★★★★ | 200 | 18-32 | Tactical (Boss) |
+Enemies are rated by stars (★ to ★★★★★) indicating difficulty. Higher star enemies have more health, deal more damage, and are harder to flee from.
+
+| Enemy | Stars | Behavior |
+|-------|-------|----------|
+| Rogue Drone | ★ | Aggressive |
+| Gang Member | ★★ | Berserker |
+| Security Bot | ★★★ | Tactical |
+| Corrupted AI | ★★★★ | Tactical |
+| Shard Guardian | ★★★★★ | Tactical (Boss) |
 
 **Behaviors:**
 - **Aggressive** - Always attacks
-- **Berserker** - Always attacks, +50% damage when wounded
-- **Defensive** - Defends (halves incoming damage) when below 30% HP
-- **Tactical** - Sometimes defends when wounded
+- **Berserker** - Hits harder when wounded
+- **Defensive** - Guards when low on health
+- **Tactical** - Adapts strategy based on situation
 
 ---
 
@@ -116,13 +98,12 @@ Items are categorized into:
 
 ### Tile Types
 
-| Tile | Symbol | Description |
-|------|--------|-------------|
-| Floor | . | Passable ground |
-| Wall | # | Blocks movement and sight |
-| Door | $ | Passable, connects areas |
-| Terminal | T | Interactive - access info, hack |
-| Void | (empty) | Out of bounds |
+| Tile | Description |
+|------|-------------|
+| Floor | Passable ground |
+| Wall | Blocks movement and sight |
+| Door | Connects areas |
+| Terminal | Interactive - access info, hack |
 
 ### NPCs
 
@@ -154,7 +135,7 @@ The game uses a terminal-based UI with multiple panels:
 - **Inventory** - Browse and use items
 - **Stats** - Full stat breakdown
 - **Command Palette** - Quick actions
-- **Combat** - Combat actions and log (when in combat)
+- **Combat** - Combat actions and log
 
 ---
 
@@ -169,7 +150,6 @@ The game uses a terminal-based UI with multiple panels:
 | Enter | Interact / Confirm |
 | Esc | Close overlay / Cancel |
 | Tab | Cycle targets (in combat) |
-| A/F/etc | Combat action shortcuts |
 
 ---
 
