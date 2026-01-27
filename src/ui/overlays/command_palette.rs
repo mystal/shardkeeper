@@ -4,19 +4,61 @@ use ratatui::{
     layout::{Alignment, Constraint, Direction, Layout, Rect},
     style::Style,
     text::{Line, Span},
-    widgets::{Block, Borders, Clear, Paragraph},
+    widgets::{Block, Borders, Paragraph},
     Frame,
 };
 
 use crate::state::GameState;
 use crate::ui::constants::{UiColors, UiStyles};
 
-/// Render the command palette
+/// Render the command palette to the full frame (for bevy_tui_texture)
+pub fn render_command_palette_to_frame(frame: &mut Frame, _game_state: &GameState) {
+    let area = frame.area();
+
+    // Fill entire area with solid background color (no Clear - it makes cells transparent)
+    let bg_fill = Block::default().style(Style::default().bg(UiColors::PANEL_BG));
+    frame.render_widget(bg_fill, area);
+
+    let block = Block::default()
+        .borders(Borders::ALL)
+        .border_style(UiStyles::border_active())
+        .title(Span::styled(" COMMANDS ", UiStyles::title()))
+        .title_alignment(Alignment::Center)
+        .style(Style::default().bg(UiColors::PANEL_BG));
+
+    let inner = block.inner(area);
+    frame.render_widget(block, area);
+
+    let commands = vec![
+        ("I", "Inventory"),
+        ("C", "Character"),
+        ("M", "Map"),
+        ("L", "Log"),
+        ("H", "Help"),
+        ("Q", "Quit"),
+    ];
+
+    let lines: Vec<Line> = commands
+        .iter()
+        .map(|(key, label)| {
+            Line::from(vec![
+                Span::styled(format!(" [{}] ", key), Style::default().fg(UiColors::PRIMARY)),
+                Span::raw(*label),
+            ])
+        })
+        .collect();
+
+    let paragraph = Paragraph::new(lines);
+    frame.render_widget(paragraph, inner);
+}
+
+/// Render the command palette (legacy - renders centered in frame)
 pub fn render_command_palette(frame: &mut Frame, _game_state: &GameState) {
     let area = centered_rect(40, 40, frame.area());
 
-    // Clear the background
-    frame.render_widget(Clear, area);
+    // Fill area with solid background color
+    let bg_fill = Block::default().style(Style::default().bg(UiColors::PANEL_BG));
+    frame.render_widget(bg_fill, area);
 
     let block = Block::default()
         .borders(Borders::ALL)

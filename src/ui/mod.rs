@@ -2,12 +2,12 @@
 //!
 //! This module contains:
 //! - Color constants and styles (cyberpunk theme)
-//! - Layout definitions
+//! - Layout definitions and render functions for TUI panels
 //! - Overlay widgets
 
 pub mod constants;
 pub mod layout;
+pub mod layout_constants;
 pub mod overlays;
 
-pub use constants::{UiColors, UiStyles};
-pub use layout::{compute_layout, render_main_layout};
+pub use constants::UiColors;

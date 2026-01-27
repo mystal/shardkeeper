@@ -83,7 +83,7 @@ impl WorldEntity {
             EntityKind::Npc,
             name,
             position,
-            Sprite::new('N', Color::Rgb(100, 200, 255)),
+            Sprite::new('☺', Color::Rgb(255, 220, 100)),  // U+263A smiley face
         )
     }
 
@@ -94,7 +94,7 @@ impl WorldEntity {
             EntityKind::Enemy,
             name,
             position,
-            Sprite::new('E', Color::Rgb(255, 80, 80)),
+            Sprite::new('☠', Color::Rgb(255, 80, 80)),  // U+2620 skull
         )
     }
 
@@ -105,7 +105,7 @@ impl WorldEntity {
             EntityKind::Item,
             name,
             position,
-            Sprite::new('*', Color::Rgb(255, 200, 50)),
+            Sprite::new('◆', Color::Rgb(100, 255, 150)),  // U+25C6 black diamond
         )
     }
 

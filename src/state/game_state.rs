@@ -3,6 +3,7 @@
 use bevy::prelude::*;
 
 use super::InputMode;
+use crate::combat::{CombatState, CombatResult};
 
 /// Inventory popup category filter
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

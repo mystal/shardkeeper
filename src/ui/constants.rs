@@ -7,6 +7,13 @@ use ratatui::style::{Color, Modifier, Style};
 pub struct UiColors;
 
 impl UiColors {
+    /// Panel background color - matches ClearColor in main.rs
+    /// RGB(20, 20, 25) for unified look with window background
+    pub const PANEL_BG: Color = Color::Rgb(20, 20, 25);
+
+    /// Hints bar background - slightly lighter than panel bg
+    pub const HINTS_BG: Color = Color::Rgb(30, 30, 35);
+
     /// Selected/highlighted items background - Dark purple-gray
     pub const SELECTED: Color = Color::Rgb(69, 69, 87);
 

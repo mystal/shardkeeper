@@ -7,4 +7,4 @@
 
 mod sprite;
 
-pub use sprite::{EntityKind, Sprite, WorldEntities, WorldEntity};
+pub use sprite::{EntityKind, WorldEntities};

@@ -6,11 +6,12 @@ edition = "2024"
 [dependencies]
 bevy = "0.18"
 
-# Terminal rendering
-ratatui = "0.29"
+# TUI rendering as GPU texture
+bevy_tui_texture = "0.2"
+ratatui = "0.30"
+
+# Keep for input (or use Bevy native)
 crossterm = "0.28"
-bevy_ratatui = { git = "https://github.com/jbuehler23/bevy_ratatui.git", branch = "main" }
-bevy_ratatui_camera = { git = "https://github.com/jbuehler23/bevy_ratatui_camera.git", branch = "main" }
 
 # Map loading - commented out for now, will add when we implement map rendering
 # bevy_map = { path = "../bevy_map_editor/crates/bevy_map" }

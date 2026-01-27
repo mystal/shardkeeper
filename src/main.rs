@@ -1,46 +1,41 @@
-//! Shardkeeper - A TUI RPG built with Bevy + Ratatui
+//! Shardkeeper - A TUI-styled RPG built with Bevy
 //!
-//! A terminal-based single-player RPG featuring:
-//! - 1-bit viewport for exploring the game world
-//! - Overlay panels for combat, inventory, stats
-//! - Map loading from bevy_map_editor
+//! A windowed Bevy application with:
+//! - Native Bevy 2D rendering for the game viewport (sprites, tilemap)
+//! - bevy_tui_texture for ratatui-based UI panels rendered as GPU textures
 //! - Cyberpunk sci-fi theme
 
+mod combat;
 mod entities;
 mod map;
 mod plugins;
 mod state;
 mod ui;
 
-use std::time::Duration;
-
-use bevy::app::ScheduleRunnerPlugin;
-use bevy::log::LogPlugin;
 use bevy::prelude::*;
-use bevy::winit::WinitPlugin;
-use bevy_ratatui::RatatuiPlugins;
-use bevy_ratatui_camera::RatatuiCameraPlugin;
+use bevy::window::{Window, WindowPlugin, WindowResolution};
+use bevy_tui_texture::prelude::*;
 
 use plugins::ShardkeeperPlugin;
 
 fn main() -> AppExit {
     App::new()
-        // DefaultPlugins without window (for TUI rendering)
-        .add_plugins(
-            DefaultPlugins
-                .build()
-                .disable::<WinitPlugin>()
-                .disable::<LogPlugin>(),
-        )
-        // Schedule runner for TUI loop (30 FPS)
-        .add_plugins(ScheduleRunnerPlugin::run_loop(Duration::from_secs_f64(
-            1.0 / 30.0,
+        // Match panel background color exactly: RGB(20, 20, 25)
+        .insert_resource(ClearColor(Color::srgb(
+            20.0 / 255.0,  // 0.078
+            20.0 / 255.0,  // 0.078
+            25.0 / 255.0,  // 0.098
         )))
-        // Ratatui terminal integration
-        .add_plugins(RatatuiPlugins::default())
-        // Ratatui camera for sprite rendering to terminal
-        .add_plugins(RatatuiCameraPlugin)
-        // Game plugins
+        .add_plugins(DefaultPlugins.set(WindowPlugin {
+            primary_window: Some(Window {
+                title: "Shardkeeper".to_string(),
+                resolution: WindowResolution::new(1280, 720),
+                ..default()
+            }),
+            ..default()
+        }))
+        // CRITICAL: TerminalPlugin is required for bevy_tui_texture terminals to render
+        .add_plugins(TerminalPlugin::display_only())
         .add_plugins(ShardkeeperPlugin)
         .run()
 }

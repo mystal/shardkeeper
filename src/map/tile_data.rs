@@ -17,10 +17,10 @@ impl Tile {
     /// Get the character to render for this tile
     pub fn glyph(&self) -> char {
         match self {
-            Tile::Floor => '.',
-            Tile::Wall => '#',
-            Tile::Door => '+',
-            Tile::Terminal => '$',
+            Tile::Floor => '·',    // U+00B7 middle dot
+            Tile::Wall => '█',     // U+2588 full block
+            Tile::Door => '▒',     // U+2592 medium shade
+            Tile::Terminal => '◈', // U+25C8 diamond in square
             Tile::Void => ' ',
         }
     }
@@ -52,6 +52,19 @@ impl Tile {
     /// Check if this tile blocks sight
     pub fn is_opaque(&self) -> bool {
         matches!(self, Tile::Wall | Tile::Void)
+    }
+
+    /// Get the sprite index from the tilemap for this tile
+    /// The monochrome_tilemap.png is 20x20 tiles (16px each with 1px spacing)
+    /// Index = row * 20 + col
+    pub fn sprite_index(&self) -> u32 {
+        match self {
+            Tile::Floor => 0,      // Row 0, Col 0 - empty/floor
+            Tile::Wall => 9,       // Row 12, Col 17 - solid block
+            Tile::Door => 285,     // Row 14, Col 5 - door
+            Tile::Terminal => 247, // Row 12, Col 7 - terminal/screen
+            Tile::Void => 0,       // Same as floor (transparent)
+        }
     }
 }
 
