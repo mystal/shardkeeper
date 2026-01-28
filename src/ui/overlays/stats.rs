@@ -4,7 +4,7 @@ use ratatui::{
     layout::{Alignment, Constraint, Direction, Layout, Rect},
     style::Style,
     text::{Line, Span},
-    widgets::{Block, Borders, Gauge, Paragraph},
+    widgets::{Block, Borders, Clear, Gauge, Paragraph},
     Frame,
 };
 
@@ -15,8 +15,12 @@ use crate::ui::constants::{UiColors, UiStyles};
 pub fn render_stats_overlay_to_frame(frame: &mut Frame, game_state: &GameState) {
     let area = frame.area();
 
-    // Fill entire area with solid background color (no Clear - it makes cells transparent)
-    let bg_fill = Block::default().style(Style::default().bg(UiColors::PANEL_BG));
+    // Clear then fill with spaces to ensure background color is painted to all cells
+    frame.render_widget(Clear, area);
+    let lines: Vec<Line> = (0..area.height)
+        .map(|_| Line::from(" ".repeat(area.width as usize)))
+        .collect();
+    let bg_fill = Paragraph::new(lines).style(Style::default().bg(UiColors::PANEL_BG));
     frame.render_widget(bg_fill, area);
 
     let block = Block::default()

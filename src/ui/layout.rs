@@ -111,8 +111,10 @@ pub fn render_info_panel_to_frame(frame: &mut Frame, game_state: &GameState) {
 pub fn render_hints_bar_to_frame(frame: &mut Frame, game_state: &GameState) {
     let area = frame.area();
 
-    // Fill background to ensure visibility against window background
+    // Fill background with top border for visibility
     let bg_block = Block::default()
+        .borders(Borders::TOP)
+        .border_style(UiStyles::border())
         .style(Style::default().bg(UiColors::HINTS_BG));
     frame.render_widget(bg_block, area);
 
