@@ -6,6 +6,7 @@
 //! - Cyberpunk sci-fi theme
 
 mod combat;
+mod debug;
 mod entities;
 mod map;
 mod plugins;
@@ -16,6 +17,7 @@ use bevy::prelude::*;
 use bevy::window::{Window, WindowPlugin, WindowResolution};
 use bevy_tui_texture::prelude::*;
 
+use debug::DebugPlugin;
 use plugins::ShardkeeperPlugin;
 
 fn main() -> AppExit {
@@ -36,6 +38,7 @@ fn main() -> AppExit {
         }))
         // CRITICAL: TerminalPlugin is required for bevy_tui_texture terminals to render
         .add_plugins(TerminalPlugin::display_only())
+        .add_plugins(DebugPlugin)
         .add_plugins(ShardkeeperPlugin)
         .run()
 }

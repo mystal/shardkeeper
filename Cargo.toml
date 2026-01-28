@@ -6,6 +6,9 @@ edition = "2024"
 [dependencies]
 bevy = "0.18"
 
+# For inspecting the game
+bevy-inspector-egui = "0.36"
+
 # TUI rendering as GPU texture
 bevy_tui_texture = "0.2"
 ratatui = "0.30"
